@@ -3,17 +3,27 @@ export interface Blog {
   title: string;
   author: string;
   content: string;
-  createdAt: Date;
+  createdAt: string;
   likes: number;
-  // comments: BlogComment[];
   shares: number;
+  comments: number;
   liked: boolean;
   shared: boolean;
+  tags: string[];
 }
-export interface BlogComment {
+
+// No replies
+export interface Comment {
   id: string;
+  parentId: string | null;
   blogId: string;
   author: string;
   content: string;
   createdAt: Date;
+  likes: number;
+  liked: boolean;
+}
+
+export interface CommentWithReplies extends Comment {
+  replies: CommentWithReplies[];
 }

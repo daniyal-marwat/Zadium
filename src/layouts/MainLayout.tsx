@@ -5,8 +5,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <div className="flex h-full">
-        <main className="flex-1 p-4">{children}</main>
+      <div className="flex">
+        <main className="flex-1 p-4 sm:p-8">{children}</main>
       </div>
     </div>
   );

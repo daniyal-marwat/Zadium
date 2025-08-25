@@ -13,9 +13,21 @@ import Share from "./Share";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link } from "@tanstack/react-router";
 import { memo } from "react";
+import { useBlogStore } from "@/stores/blogStore";
 
 const Blog = memo(function Blog(blog: BlogType) {
   const isMobile = useIsMobile();
+  const toggleLike = useBlogStore((state) => state.toggleLike);
+  const toggleShare = useBlogStore((state) => state.toggleShare);
+
+  function handleLikeClick() {
+    toggleLike(blog.id);
+  }
+
+  function handleShareClick() {
+    toggleShare(blog.id);
+  }
+
   return (
     <Link
       to={`/blog/$blogId`}
@@ -42,8 +54,16 @@ const Blog = memo(function Blog(blog: BlogType) {
         </CardContent>
         <CardFooter>
           <div className="flex gap-4 sm:gap-8">
-            <Like id={blog.id} likes={blog.likes} liked={blog.liked} />
-            <Share id={blog.id} shares={blog.shares} shared={blog.shared} />
+            <Like
+              likes={blog.likes}
+              liked={blog.liked}
+              onClick={handleLikeClick}
+            />
+            <Share
+              shares={blog.shares}
+              shared={blog.shared}
+              onClick={handleShareClick}
+            />
           </div>
         </CardFooter>
       </Card>

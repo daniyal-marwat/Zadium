@@ -4,7 +4,7 @@ import Blog from "./Blog";
 export default function BlogList() {
   const blogs = useBlogStore((state) => state.blogs);
   return (
-    <div className="space-y-6 max-w-4xl mx-auto p-4">
+    <div className="space-y-6 overflow-y-auto">
       {blogs.length === 0 ? (
         <div className="text-center py-12">
           <p className="text-muted-foreground text-lg">

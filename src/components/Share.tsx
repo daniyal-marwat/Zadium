@@ -1,19 +1,17 @@
 import { cn } from "@/lib/utils";
-import { useBlogStore } from "@/stores/blogStore";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
 
 export default function Share({
-  id,
   shares,
   shared = false,
+  onClick,
 }: {
-  id: string;
   shares: number;
   shared?: boolean;
+  onClick: () => void;
 }) {
   const [isShared, setIsShared] = useState(shared);
-  const toggleShare = useBlogStore((state) => state.toggleShare);
   return (
     <div
       className={cn(
@@ -23,7 +21,7 @@ export default function Share({
       onClick={(e) => {
         e.preventDefault();
         setIsShared(!isShared);
-        toggleShare(id);
+        onClick();
       }}
     >
       <Share2 size={16} />

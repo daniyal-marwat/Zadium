@@ -1,8 +1,8 @@
 import Blog from "@/components/Blog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { search as Nsearch } from "@/helpers/blogs";
 import { cn } from "@/lib/utils";
-import { useBlogStore } from "@/stores/blogStore";
 import { useSearchHistoryStore } from "@/stores/searchHistoryStore";
 import type { SearchHistory } from "@/types/searchHistory";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -12,7 +12,7 @@ import { z } from "zod";
 
 const searchSchema = z.object({
   q: z.string().optional(),
-  filter: z.enum(["title", "author"]).catch("title").optional(),
+  filter: z.enum(["title", "author"]).optional(),
 });
 
 export const Route = createFileRoute("/search/")({
@@ -22,7 +22,6 @@ export const Route = createFileRoute("/search/")({
 
 function RouteComponent() {
   const { q: query, filter } = Route.useSearch();
-  const search = useBlogStore((state) => state.search);
 
   // add search history
   useEffect(() => {
@@ -33,7 +32,7 @@ function RouteComponent() {
 
   if (!query) return <SearchHistory />;
 
-  const results = search(query, { filter });
+  const results = Nsearch(query, { filter });
 
   return (
     <div className="sm:px-16 py-8">
@@ -102,7 +101,7 @@ function HistoryRow({ history }: { history: SearchHistory }) {
 
 function Filters() {
   const { filter } = Route.useSearch();
-  const activeFilter = filter || "title";
+  const activeFilter = filter;
   const navigate = useNavigate();
   function setFilter(newFilter: "title" | "author") {
     navigate({

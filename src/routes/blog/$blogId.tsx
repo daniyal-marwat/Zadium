@@ -1,3 +1,4 @@
+import CommentBox from "@/components/blogPage/comment/CommentBox";
 import Like from "@/components/Like.";
 import Share from "@/components/Share";
 import { useBlogStore } from "@/stores/blogStore";
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/blog/$blogId")({
 function RouteComponent() {
   const { blogId } = Route.useLoaderData();
   const blog = useBlogStore((state) => state.findBlog(blogId));
+  const toggleLike = useBlogStore((state) => state.toggleLike);
+  const toggleShare = useBlogStore((state) => state.toggleShare);
 
   if (!blog) {
     return (
@@ -36,12 +39,24 @@ function RouteComponent() {
           </span>
         </p>
         <div className="flex gap-4">
-          <Like id={blog.id} likes={blog.likes} liked={blog.liked} />
-          <Share id={blog.id} shares={blog.shares} shared={blog.shared} />
+          <Like
+            likes={blog.likes}
+            liked={blog.liked}
+            onClick={() => toggleLike(blog.id)}
+          />
+          <Share
+            shares={blog.shares}
+            shared={blog.shared}
+            onClick={() => toggleShare(blog.id)}
+          />
         </div>
       </div>
       <div className="text-2xl leading-7 sm:text-3xl sm:font-light sm:leading-9 max-w-6xl">
         {blog.content}
+      </div>
+
+      <div className="mt-18 max-w-4xl w-full">
+        <CommentBox blogId={blog.id} />
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="p-2 sm:p-4 flex justify-between gap-4 items-center border-b sticky top-0 bg-background">
+    <nav className="p-2 z-10 sm:p-4 flex justify-between gap-4 items-center border-b sticky top-0 bg-background">
       <AnimatePresence>
         {!searchActive && (
           <motion.div

@@ -1,19 +1,17 @@
 import { cn } from "@/lib/utils";
-import { useBlogStore } from "@/stores/blogStore";
 import { Heart } from "lucide-react";
 import { useState } from "react";
 
 export default function Like({
-  id,
   likes,
   liked = false,
+  onClick,
 }: {
-  id: string;
   likes: number;
   liked?: boolean;
+  onClick?: () => void;
 }) {
   const [isLiked, setIsLiked] = useState(liked);
-  const toggleLike = useBlogStore((state) => state.toggleLike);
   return (
     <div
       className={cn(
@@ -23,7 +21,7 @@ export default function Like({
       onClick={(e) => {
         e.preventDefault();
         setIsLiked(!isLiked);
-        toggleLike(id);
+        onClick?.();
       }}
     >
       <Heart size={16} />
