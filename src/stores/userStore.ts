@@ -6,8 +6,12 @@ interface UserState {
   user: User;
   addBlogToLiked: (blogId: string) => void;
   deleteBlogFromLiked: (blogId: string) => void;
+
   addBlogToShared: (blogId: string) => void;
   deleteBlogFromShared: (blogId: string) => void;
+
+  updateViewedCategory: (categories: string[], time: number) => void;
+  addBlogToReaded: (blogId: string) => void;
 }
 
 export const useUserStore = create<UserState>()(
@@ -17,6 +21,9 @@ export const useUserStore = create<UserState>()(
         name: "You",
         likedBlogs: new Set<string>(),
         sharedBlogs: new Set<string>(),
+
+        viewedCategories: {},
+        readedBlogs: new Set<string>(),
       },
       addBlogToLiked: (blogId: string) => {
         set((state) => {
@@ -48,6 +55,25 @@ export const useUserStore = create<UserState>()(
           return { user: { ...state.user } };
         });
       },
+      updateViewedCategory: (categories, time) => {
+        set((state) => {
+          categories.forEach((category) => {
+            const currentValue = state.user.viewedCategories[category];
+            if (!currentValue) {
+              state.user.viewedCategories[category] = time;
+            } else {
+              state.user.viewedCategories[category] += time;
+            }
+          });
+          return { user: { ...state.user } };
+        });
+      },
+      addBlogToReaded: (blogId: string) => {
+        set((state) => {
+          state.user.readedBlogs.add(blogId);
+          return { user: { ...state.user } };
+        });
+      },
     }),
 
     {
@@ -60,8 +86,12 @@ export const useUserStore = create<UserState>()(
           return value;
         },
         reviver(_key, value) {
-          if (value && value.__type === "Set") {
-            return new Set(value.value);
+          if (
+            value &&
+            typeof value === "object" &&
+            (value as any).__type === "Set"
+          ) {
+            return new Set((value as any).value);
           }
           return value;
         },

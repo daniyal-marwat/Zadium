@@ -1,9 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { topPicks } from "@/algorithms/blog/topPicks";
 import Item from "../shared/sideCard/SideCardItem";
+import forYou from "@/algorithms/blog/forYou";
 
 export default function ForYou({ className }: { className?: string }) {
-  const topBlogs = topPicks({ limit: 3 }).reverse();
+  const forYouBlogs = forYou();
 
   return (
     <Card className={`hidden lg:block h-fit ${className}`}>
@@ -12,7 +12,7 @@ export default function ForYou({ className }: { className?: string }) {
       </CardHeader>
       <CardContent className="mt-4">
         <div className="flex gap-6 flex-col">
-          {topBlogs.map((blog) => (
+          {forYouBlogs.map((blog) => (
             <Item
               key={blog.id}
               author={blog.author}

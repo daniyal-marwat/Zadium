@@ -5,11 +5,32 @@ import { useBlogStore } from "@/stores/blogStore";
 import { useUserStore } from "@/stores/userStore";
 import { createFileRoute } from "@tanstack/react-router";
 import dayjs from "dayjs";
+import { useEffect } from "react";
+
+let interval: ReturnType<typeof setInterval> | null = null;
+let seconds = 0;
 
 export const Route = createFileRoute("/blog/$blogId")({
   component: RouteComponent,
+  beforeLoad() {
+    interval = setInterval(() => {
+      seconds += 1;
+    }, 1000);
+  },
   loader(ctx) {
     return { blogId: ctx.params.blogId };
+  },
+  onLeave(ctx) {
+    const updateViewedCategory = useUserStore.getState().updateViewedCategory;
+    const blog = useBlogStore.getState().findBlog(ctx.params.blogId);
+
+    updateViewedCategory(blog?.tags || [], seconds);
+
+    if (interval) {
+      clearInterval(interval);
+      interval = null;
+      seconds = 0;
+    }
   },
 });
 
@@ -20,6 +41,19 @@ function RouteComponent() {
 
   const isLiked = user.likedBlogs.has(blogId);
   const isShared = user.sharedBlogs.has(blogId);
+
+  useEffect(() => {
+    let timeOut: ReturnType<typeof setTimeout> | null = null;
+    const addBlogToReaded = useUserStore.getState().addBlogToReaded;
+    if (blog) {
+      timeOut = setTimeout(() => {
+        addBlogToReaded(blog.id);
+      }, 5000);
+    }
+    return () => {
+      if (timeOut) clearTimeout(timeOut);
+    };
+  });
 
   if (!blog) {
     return (

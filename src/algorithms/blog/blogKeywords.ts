@@ -1,20 +1,6 @@
-export function getBlogKeywords(title: string, content: string) {
-  const allowedKeywords = new Set<string>([
-    "technology",
-    "health",
-    "lifestyle",
-    "web",
-    "programming",
-    "developer",
-    "development",
-    "AI",
-    "machine learning",
-    "data science",
-    "database",
-    "data",
-    "information",
-  ]);
+import { allowedKeywords } from "@/data/tagKeywords";
 
+export function getBlogKeywords(title: string, content: string) {
   const keywords = new Set<string>();
 
   const allWords = title.split(/\s+/).concat(content.split(/\s+/));
