@@ -28,6 +28,9 @@ export default function CommentTextBox({
           height: "3rem",
         },
       }}
+      style={{
+        height: openTextArea ? "8rem" : "3rem",
+      }}
       initial={false}
       animate={openTextArea ? "open" : "closed"}
       className="relative"
@@ -48,9 +51,9 @@ export default function CommentTextBox({
           open: { opacity: 1 },
           closed: { opacity: 0 },
         }}
+        className={cn("absolute right-4 bottom-4 ")}
       >
         <Button
-          className={cn("absolute right-4 bottom-4 ")}
           variant="secondary"
           onClick={(e) => {
             e.preventDefault();

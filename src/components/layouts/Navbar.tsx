@@ -26,15 +26,20 @@ export default function Navbar() {
 
   return (
     <nav className="p-2 z-10 sm:p-4 flex justify-between gap-4 items-center border-b sticky top-0 bg-background">
-      <AnimatePresence>
+      <AnimatePresence mode="popLayout" initial={false}>
         {!searchActive && (
           <motion.div
-            exit={{
-              opacity: 0,
-              transition: {
-                duration: 0.1,
+            variants={{
+              visible: {
+                opacity: 1,
+              },
+              hidden: {
+                opacity: 0,
               },
             }}
+            exit="hidden"
+            animate="visible"
+            initial="hidden"
           >
             <Link to="/" className={cn("text-2xl select-none font-bold")}>
               <span className="text-4xl font-black">Z</span>adium
@@ -43,44 +48,56 @@ export default function Navbar() {
         )}
       </AnimatePresence>
       <motion.form
+        layout
         onSubmit={(e) => {
           e.preventDefault();
           handleSearchSubmit();
         }}
         initial={false}
-        animate={{
+        style={{
           width: searchActive ? "100%" : "448px",
         }}
         className={cn("relative flex items-center")}
       >
-        <Input
-          ref={inputRef}
-          onFocus={() => setSearchActive(true)}
-          onBlur={() => setSearchActive(false)}
-          className="rounded-full text-sm pr-8 w-full"
-          placeholder="Search Blog"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        <Search
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            handleSearchSubmit();
-          }}
-          size={18}
+        <motion.div layout className="w-full">
+          <Input
+            ref={inputRef}
+            onFocus={() => setSearchActive(true)}
+            onBlur={() => setSearchActive(false)}
+            className="text-sm pr-8 w-full"
+            placeholder="Search Blog"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </motion.div>
+        <motion.div
+          layout
           className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
-        />
+        >
+          <Search
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleSearchSubmit();
+            }}
+            size={18}
+          />
+        </motion.div>
       </motion.form>
-      <AnimatePresence>
+      <AnimatePresence mode="popLayout" initial={false}>
         {!searchActive && (
           <motion.div
-            exit={{
-              opacity: 0,
-              transition: {
-                duration: 0.1,
+            variants={{
+              visible: {
+                opacity: 1,
+              },
+              hidden: {
+                opacity: 0,
               },
             }}
+            exit="hidden"
+            animate="visible"
+            initial="hidden"
             className={cn("flex")}
           >
             <AddBlog />
