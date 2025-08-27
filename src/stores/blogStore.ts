@@ -30,8 +30,6 @@ export const useBlogStore = create(
                   tags: getBlogKeywords(title, content),
                   content,
                   comments: 0,
-                  liked: false,
-                  shared: false,
                 },
                 ...state.blogs,
               ],
@@ -48,28 +46,52 @@ export const useBlogStore = create(
             return get().blogs.find((blog) => blog.id === id);
           },
 
-          toggleLike(id: string) {
+          incrementLike(id: string) {
             set((state) => ({
               blogs: state.blogs.map((blog) =>
                 blog.id === id
                   ? {
                       ...blog,
-                      liked: !blog.liked,
-                      likes: blog.liked ? blog.likes - 1 : blog.likes + 1,
+                      likes: blog.likes + 1,
                     }
                   : blog
               ),
             }));
           },
 
-          toggleShare(id: string) {
+          decrementLike(id: string) {
             set((state) => ({
               blogs: state.blogs.map((blog) =>
                 blog.id === id
                   ? {
                       ...blog,
-                      shared: !blog.shared,
-                      shares: blog.shared ? blog.shares - 1 : blog.shares + 1,
+                      likes: Math.max(0, blog.likes - 1),
+                    }
+                  : blog
+              ),
+            }));
+          },
+
+          incrementShare(id: string) {
+            set((state) => ({
+              blogs: state.blogs.map((blog) =>
+                blog.id === id
+                  ? {
+                      ...blog,
+                      shares: blog.shares + 1,
+                    }
+                  : blog
+              ),
+            }));
+          },
+
+          decrementShare(id: string) {
+            set((state) => ({
+              blogs: state.blogs.map((blog) =>
+                blog.id === id
+                  ? {
+                      ...blog,
+                      shares: Math.max(0, blog.shares - 1),
                     }
                   : blog
               ),

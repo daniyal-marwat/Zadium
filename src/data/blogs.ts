@@ -11,8 +11,6 @@ export const blogs: Blog[] = [
     likes: 142,
     shares: 28,
     comments: 5,
-    liked: true,
-    shared: false,
     tags: [
       "Web Development",
       "AI",
@@ -33,8 +31,6 @@ export const blogs: Blog[] = [
     likes: 89,
     shares: 15,
     comments: 5,
-    liked: false,
-    shared: true,
     tags: [
       "React",
       "JavaScript",
@@ -56,8 +52,6 @@ export const blogs: Blog[] = [
     likes: 203,
     shares: 42,
     comments: 5,
-    liked: true,
-    shared: true,
     tags: [
       "TypeScript",
       "JavaScript",
@@ -78,8 +72,6 @@ export const blogs: Blog[] = [
     likes: 167,
     shares: 31,
     comments: 4,
-    liked: false,
-    shared: false,
     tags: [
       "API Design",
       "REST",
@@ -100,8 +92,6 @@ export const blogs: Blog[] = [
     likes: 156,
     shares: 24,
     comments: 5,
-    liked: true,
-    shared: false,
     tags: [
       "CSS",
       "CSS Grid",
@@ -123,8 +113,6 @@ export const blogs: Blog[] = [
     likes: 98,
     shares: 19,
     comments: 4,
-    liked: false,
-    shared: true,
     tags: [
       "Database",
       "Performance",
@@ -147,8 +135,6 @@ export const blogs: Blog[] = [
     likes: 224,
     shares: 0,
     comments: 5,
-    liked: true,
-    shared: false,
     tags: [
       "Cybersecurity",
       "Remote Work",
@@ -170,8 +156,6 @@ export const blogs: Blog[] = [
     likes: 187,
     shares: 35,
     comments: 4,
-    liked: false,
-    shared: false,
     tags: [
       "Machine Learning",
       "AI",
@@ -192,8 +176,6 @@ export const blogs: Blog[] = [
     likes: 134,
     shares: 22,
     comments: 4,
-    liked: true,
-    shared: false,
     tags: [
       "Microservices",
       "System Architecture",
@@ -214,8 +196,6 @@ export const blogs: Blog[] = [
     likes: 178,
     shares: 33,
     comments: 4,
-    liked: false,
-    shared: true,
     tags: [
       "Progressive Web Apps",
       "PWA",

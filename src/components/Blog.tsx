@@ -8,25 +8,17 @@ import {
   CardTitle,
 } from "./ui/card";
 import dayjs from "dayjs";
-import Like from "./Like.";
-import Share from "./Share";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link } from "@tanstack/react-router";
 import { memo } from "react";
-import { useBlogStore } from "@/stores/blogStore";
+import BlogLike from "./like/BlogLike";
+import BlogShare from "./share/BlogShare";
+import { useUserStore } from "@/stores/userStore";
 
 const Blog = memo(function Blog(blog: BlogType) {
   const isMobile = useIsMobile();
-  const toggleLike = useBlogStore((state) => state.toggleLike);
-  const toggleShare = useBlogStore((state) => state.toggleShare);
-
-  function handleLikeClick() {
-    toggleLike(blog.id);
-  }
-
-  function handleShareClick() {
-    toggleShare(blog.id);
-  }
+  const isLiked = useUserStore((state) => state.user.likedBlogs.has(blog.id));
+  const isShared = useUserStore((state) => state.user.sharedBlogs.has(blog.id));
 
   return (
     <Link
@@ -54,15 +46,11 @@ const Blog = memo(function Blog(blog: BlogType) {
         </CardContent>
         <CardFooter>
           <div className="flex gap-4 sm:gap-8">
-            <Like
-              likes={blog.likes}
-              liked={blog.liked}
-              onClick={handleLikeClick}
-            />
-            <Share
+            <BlogLike likes={blog.likes} liked={isLiked} blogId={blog.id} />
+            <BlogShare
               shares={blog.shares}
-              shared={blog.shared}
-              onClick={handleShareClick}
+              shared={isShared}
+              blogId={blog.id}
             />
           </div>
         </CardFooter>

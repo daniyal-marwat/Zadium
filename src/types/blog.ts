@@ -7,8 +7,6 @@ export interface Blog {
   likes: number;
   shares: number;
   comments: number;
-  liked: boolean;
-  shared: boolean;
   tags: string[];
 }
 

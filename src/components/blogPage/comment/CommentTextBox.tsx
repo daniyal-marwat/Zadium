@@ -20,16 +20,14 @@ export default function CommentTextBox({
 
   return (
     <motion.div
+      layout
       variants={{
         open: {
           height: "8rem",
         },
         closed: {
-          height: "3rem",
+          height: "auto",
         },
-      }}
-      style={{
-        height: openTextArea ? "8rem" : "3rem",
       }}
       initial={false}
       animate={openTextArea ? "open" : "closed"}
