@@ -6,7 +6,7 @@ export default function ForYou({ className }: { className?: string }) {
   const forYouBlogs = forYou();
 
   return (
-    <Card className={`hidden lg:block h-fit ${className}`}>
+    <Card className={` h-full ${className}`}>
       <CardHeader>
         <CardTitle>For You</CardTitle>
       </CardHeader>

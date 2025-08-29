@@ -1,3 +1,4 @@
+import { getAllBlogs } from "@/helpers/blogs";
 import { useBlogStore } from "@/stores/blogStore";
 import { useUserStore } from "@/stores/userStore";
 import type { Blog } from "@/types/blog";
@@ -5,7 +6,7 @@ import type { User } from "@/types/user";
 
 export default function forYou({ limit = 3 } = {}) {
   const user = useUserStore.getState().user;
-  const blogs = useBlogStore.getState().blogs;
+  const blogs = getAllBlogs();
   const findBlog = useBlogStore.getState().findBlog;
 
   const scores = blogs

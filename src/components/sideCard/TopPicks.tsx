@@ -6,7 +6,7 @@ export default function TopPicks({ className }: { className?: string }) {
   const topBlogs = topPicks({ limit: 3 });
 
   return (
-    <Card className={`hidden lg:block h-fit ${className}`}>
+    <Card className={`h-full ${className}`}>
       <CardHeader>
         <CardTitle>Top Picks</CardTitle>
       </CardHeader>

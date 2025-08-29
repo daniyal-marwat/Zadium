@@ -83,25 +83,24 @@ export const Comment = memo(function ({
               y: -5,
               opacity: 0,
             }}
-            className="w-10/12 relative my-3 justify-self-end"
+            className="  my-3 flex justify-end"
           >
-            <div className="absolute h-full left-[-5%] w-0.5 bg-zinc-200 dark:bg-zinc-800 rounded-full"></div>
-            <CommentTextBox onSubmit={handleSubmitReply} />
+            <div className="w-10/12 relative">
+              <div className="absolute h-full left-[-5%] w-0.5 bg-zinc-200 dark:bg-zinc-800 rounded-full"></div>
+              <CommentTextBox onSubmit={handleSubmitReply} />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-      <motion.div layout>
+      <div className="flex justify-end">
         {showReplies && comment.replies.length > 0 && (
-          <motion.div
-            layout
-            className="w-10/12 mt-4 justify-self-end flex flex-col gap-4"
-          >
+          <motion.div layout className="w-10/12 mt-4 flex flex-col gap-4">
             {comment.replies.map((reply) => (
               <Comment key={reply.id} comment={reply} />
             ))}
           </motion.div>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 });

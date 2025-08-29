@@ -5,12 +5,22 @@ import { v4 as uuidv4 } from "uuid";
 import { blogs } from "@/data/blogs";
 import { getBlogKeywords } from "@/algorithms/blog/blogKeywords";
 
+// Convert initial blogs array to object with blog ID as key
+const initialBlogsObject = blogs.reduce(
+  (acc, blog) => {
+    acc[blog.id] = blog;
+    return acc;
+  },
+  {} as Record<string, Blog>
+);
+
 export const useBlogStore = create(
   devtools(
     persist(
       combine(
         {
-          blogs: blogs as Blog[], // ✅ initial state
+          blogs: initialBlogsObject,
+          blogsOrder: Object.keys(initialBlogsObject), // ✅ initial state as array
         },
         (set, get) => ({
           addBlog({
@@ -18,95 +28,96 @@ export const useBlogStore = create(
             author,
             content,
           }: Pick<Blog, "title" | "author" | "content">) {
+            const newBlog: Blog = {
+              id: uuidv4(),
+              likes: 0,
+              shares: 0,
+              createdAt: new Date().toDateString(),
+              title,
+              author,
+              tags: getBlogKeywords(title, content),
+              content,
+              comments: 0,
+            };
+
             set((state) => ({
-              blogs: [
-                {
-                  id: uuidv4(),
-                  likes: 0,
-                  shares: 0,
-                  createdAt: new Date().toDateString(),
-                  title,
-                  author,
-                  tags: getBlogKeywords(title, content),
-                  content,
-                  comments: 0,
-                },
+              blogs: {
+                [newBlog.id]: newBlog,
                 ...state.blogs,
-              ],
+              },
+              blogsOrder: [newBlog.id, ...state.blogsOrder],
             }));
+            return newBlog;
           },
 
           removeBlog(id: string) {
-            set((state) => ({
-              blogs: state.blogs.filter((b) => b.id !== id),
-            }));
+            set((state) => {
+              const newBlogs = { ...state.blogs };
+              delete newBlogs[id];
+              return { blogs: newBlogs };
+            });
           },
 
           findBlog(id: string) {
-            return get().blogs.find((blog) => blog.id === id);
+            return get().blogs[id] || null;
           },
 
           incrementLike(id: string) {
             set((state) => ({
-              blogs: state.blogs.map((blog) =>
-                blog.id === id
-                  ? {
-                      ...blog,
-                      likes: blog.likes + 1,
-                    }
-                  : blog
-              ),
+              blogs: {
+                ...state.blogs,
+                [id]: {
+                  ...state.blogs[id],
+                  likes: state.blogs[id].likes + 1,
+                },
+              },
             }));
           },
 
           decrementLike(id: string) {
             set((state) => ({
-              blogs: state.blogs.map((blog) =>
-                blog.id === id
-                  ? {
-                      ...blog,
-                      likes: Math.max(0, blog.likes - 1),
-                    }
-                  : blog
-              ),
+              blogs: {
+                ...state.blogs,
+                [id]: {
+                  ...state.blogs[id],
+                  likes: Math.max(0, state.blogs[id].likes - 1),
+                },
+              },
             }));
           },
 
           incrementShare(id: string) {
             set((state) => ({
-              blogs: state.blogs.map((blog) =>
-                blog.id === id
-                  ? {
-                      ...blog,
-                      shares: blog.shares + 1,
-                    }
-                  : blog
-              ),
+              blogs: {
+                ...state.blogs,
+                [id]: {
+                  ...state.blogs[id],
+                  shares: state.blogs[id].shares + 1,
+                },
+              },
             }));
           },
 
           decrementShare(id: string) {
             set((state) => ({
-              blogs: state.blogs.map((blog) =>
-                blog.id === id
-                  ? {
-                      ...blog,
-                      shares: Math.max(0, blog.shares - 1),
-                    }
-                  : blog
-              ),
+              blogs: {
+                ...state.blogs,
+                [id]: {
+                  ...state.blogs[id],
+                  shares: Math.max(0, state.blogs[id].shares - 1),
+                },
+              },
             }));
           },
           incrementComments(id: string) {
             set((state) => ({
-              blogs: state.blogs.map((blog) =>
-                blog.id === id
-                  ? {
-                      ...blog,
-                      comments: blog.comments + 1,
-                    }
-                  : blog
-              ),
+              blogs: {
+                ...state.blogs,
+                [id]: {
+                  ...state.blogs[id],
+                  comments: state.blogs[id].comments + 1,
+                },
+              },
             }));
           },
         })

@@ -1,7 +1,7 @@
-import { useBlogStore } from "@/stores/blogStore";
+import { getAllBlogs } from "@/helpers/blogs";
 
 export function topPicks({ limit = 3 }: { limit?: number }) {
-  const blogs = [...useBlogStore.getState().blogs];
+  const blogs = [...getAllBlogs()];
   blogs.sort(
     (a, b) =>
       b.likes * 1 +

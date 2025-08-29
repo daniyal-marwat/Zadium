@@ -1,17 +1,19 @@
 import { Input } from "../ui/input";
-import ThemeToggle from "../ThemeToggle";
 import AddBlog from "../AddBlog";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
+import { useSidebarContext } from "@/hooks/useSidebarContext";
 
 export default function Navbar() {
   const [searchActive, setSearchActive] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+
+  const { toggle } = useSidebarContext();
 
   function handleSearchSubmit() {
     navigate({
@@ -25,7 +27,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="p-2 z-10 sm:p-4 flex justify-between gap-4 items-center border-b sticky top-0 bg-background">
+    <nav className="p-2 z-11 sm:p-4 flex justify-between gap-4 items-center border-b  bg-background">
       <AnimatePresence mode="popLayout" initial={false}>
         {!searchActive && (
           <motion.div
@@ -40,7 +42,9 @@ export default function Navbar() {
             exit="hidden"
             animate="visible"
             initial="hidden"
+            className="flex items-center justify-center gap-4"
           >
+            <Menu className="cursor-pointer translate-y-1/5" onClick={toggle} />
             <Link to="/" className={cn("text-2xl select-none font-bold")}>
               <span className="text-4xl font-black">Z</span>adium
             </Link>
@@ -101,7 +105,6 @@ export default function Navbar() {
             className={cn("flex")}
           >
             <AddBlog />
-            <ThemeToggle />
           </motion.div>
         )}
       </AnimatePresence>

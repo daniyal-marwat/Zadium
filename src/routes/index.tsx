@@ -9,11 +9,11 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="grid md:grid-cols-[1fr_auto] gap-8 h-[calc(100vh-124px)] ">
-      <div className="overflow-auto scrollbar-hide ">
+    <div className="grid lg:grid-cols-[3fr_1fr] gap-8 h-full">
+      <div className="overflow-auto scrollbar-hide">
         <BlogList />
       </div>
-      <div className=" grid grid-rows-2 gap-2 overflow-hidden">
+      <div className="hidden lg:grid grid-rows-2 gap-2">
         <ForYou />
         <TopPicks />
       </div>

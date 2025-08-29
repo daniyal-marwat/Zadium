@@ -1,4 +1,5 @@
 import type { User } from "@/types/user";
+import { defaultUser } from "@/data/user";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -12,19 +13,16 @@ interface UserState {
 
   updateViewedCategory: (categories: string[], time: number) => void;
   addBlogToReaded: (blogId: string) => void;
+
+  addBlogToUserBlogs: (blogId: string) => void;
+
+  updateUser: (userData: Partial<User>) => void;
 }
 
 export const useUserStore = create<UserState>()(
   persist(
     (set) => ({
-      user: {
-        name: "You",
-        likedBlogs: new Set<string>(),
-        sharedBlogs: new Set<string>(),
-
-        viewedCategories: {},
-        readedBlogs: new Set<string>(),
-      },
+      user: defaultUser,
       addBlogToLiked: (blogId: string) => {
         set((state) => {
           const isAlreadyLiked = state.user.likedBlogs.has(blogId);
@@ -74,6 +72,18 @@ export const useUserStore = create<UserState>()(
           return { user: { ...state.user } };
         });
       },
+      addBlogToUserBlogs(blogId) {
+        set((state) => {
+          state.user.userBlogs.add(blogId);
+          return { user: { ...state.user } };
+        });
+      },
+      updateUser(userData) {
+        set((state) => {
+          state.user = { ...state.user, ...userData };
+          return { user: { ...state.user } };
+        });
+      },
     }),
 
     {
@@ -89,9 +99,11 @@ export const useUserStore = create<UserState>()(
           if (
             value &&
             typeof value === "object" &&
-            (value as any).__type === "Set"
+            "__type" in value &&
+            value.__type === "Set" &&
+            "value" in value
           ) {
-            return new Set((value as any).value);
+            return new Set(value.value as string[]);
           }
           return value;
         },

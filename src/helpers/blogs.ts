@@ -12,9 +12,13 @@ export function search(
     threshold: filter ? 0.3 : 0.6,
   };
 
-  const blogs = useBlogStore.getState().blogs;
+  const blogs = getAllBlogs();
   const fuse = new Fuse(blogs, fuseOption);
   const results = fuse.search(query);
 
   return results.map((result) => result.item);
+}
+
+export function getAllBlogs() {
+  return Object.values(useBlogStore.getState().blogs);
 }

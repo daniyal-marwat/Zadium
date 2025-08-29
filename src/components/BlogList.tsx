@@ -2,7 +2,17 @@ import { useBlogStore } from "@/stores/blogStore";
 import Blog from "./Blog";
 
 export default function BlogList() {
-  const blogs = useBlogStore((state) => state.blogs);
+  const blogsObj = useBlogStore((state) => state.blogs);
+  const blogsOrder = useBlogStore((state) => state.blogsOrder);
+  const blogs = [];
+
+  for (const id of blogsOrder) {
+    const blog = blogsObj[id];
+    if (blog) {
+      blogs.push(blog);
+    }
+  }
+
   return (
     <div className="space-y-6 overflow-y-auto">
       {blogs.length === 0 ? (
@@ -14,7 +24,7 @@ export default function BlogList() {
       ) : (
         <div className="flex gap-6 flex-col">
           {blogs.map((blog) => (
-            <Blog key={blog.id} {...blog} />
+            <Blog key={blog.id} blog={blog} />
           ))}
         </div>
       )}

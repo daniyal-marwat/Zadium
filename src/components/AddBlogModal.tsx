@@ -15,6 +15,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useBlogStore } from "@/stores/blogStore";
 import { useState } from "react";
+import { useUserStore } from "@/stores/userStore";
 
 const schema = z.object({
   title: z.string().nonempty(),
@@ -33,12 +34,19 @@ export default function AddBlogModal({
 }) {
   const [charCount, setCharCount] = useState(0);
   const addBlog = useBlogStore().addBlog;
+  const addBlogToUserBlogs = useUserStore().addBlogToUserBlogs;
+  const defaultUserName = useUserStore((state) => state.user.name);
+
   const { register, handleSubmit, reset } = useForm<BlogFormType>({
+    defaultValues: {
+      author: defaultUserName,
+    },
     resolver: zodResolver(schema),
   });
 
   const onSubmit: SubmitHandler<BlogFormType> = (data) => {
-    addBlog(data);
+    const blog = addBlog(data);
+    addBlogToUserBlogs(blog.id);
     setOpen(false);
     reset();
   };
