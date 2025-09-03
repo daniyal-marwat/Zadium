@@ -1,0 +1,6 @@
+1) optimize create blog page so that user can enter their text as italic bold and also
+make the user add picture to their blogs to make it interesting not boring
+
+2) user dont need to remember what markdown is but you provide them features like bold italic text options take inspiration from medium.
+
+

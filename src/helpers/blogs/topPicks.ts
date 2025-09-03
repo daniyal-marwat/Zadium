@@ -1,4 +1,4 @@
-import { getAllBlogs } from "@/helpers/blogs";
+import { getAllBlogs } from "@/helpers/blogs/blogs";
 
 export function topPicks({ limit = 3 }: { limit?: number }) {
   const blogs = [...getAllBlogs()];

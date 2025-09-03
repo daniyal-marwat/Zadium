@@ -15,6 +15,9 @@ import BlogLike from "./like/BlogLike";
 import BlogShare from "./share/BlogShare";
 import { useUserStore } from "@/stores/userStore";
 import { cn } from "@/lib/utils";
+import Markdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
+import rehypeRaw from "rehype-raw";
 
 interface BlogProps {
   blog: BlogType;
@@ -59,14 +62,16 @@ const Blog = memo(function Blog({ blog, className, size = "lg" }: BlogProps) {
           "text-base": size === "sm",
         })}
       >
-        {blog.content.length > 500
-          ? isMobile
-            ? blog.content.slice(0, size === "sm" ? 100 : 150)
-            : blog.content.slice(
-                0,
-                size === "sm" ? 100 : size === "md" ? 300 : 500
-              ) + "..."
-          : blog.content}
+        <Markdown remarkPlugins={[remarkBreaks]} rehypePlugins={[rehypeRaw]}>
+          {blog.content.length > 500
+            ? isMobile
+              ? blog.content.slice(0, size === "sm" ? 100 : 150)
+              : blog.content.slice(
+                  0,
+                  size === "sm" ? 100 : size === "md" ? 300 : 500
+                ) + "..."
+            : blog.content}
+        </Markdown>
       </CardContent>
       <CardFooter>
         <div className="flex gap-4 sm:gap-8">

@@ -43,7 +43,7 @@ function UserBlogs() {
     userUploadedBlogs.push(useBlogStore.getState().findBlog(blogId));
   });
 
-  if (userUploadedBlogs.length === 0) return <div>No blogs found</div>;
+  if (userUploadedBlogs.length === 0) return <NoBlogFound />;
 
   return (
     <div className="space-y-4">
@@ -59,7 +59,7 @@ function SharedBlogs() {
     userSharedBlogs.push(useBlogStore.getState().findBlog(blogId));
   });
 
-  if (userSharedBlogs.length === 0) return <div>No blogs found</div>;
+  if (userSharedBlogs.length === 0) return <NoBlogFound />;
 
   return (
     <div className="space-y-4">
@@ -67,5 +67,11 @@ function SharedBlogs() {
         <Blog key={blog.id} blog={blog} />
       ))}
     </div>
+  );
+}
+
+function NoBlogFound() {
+  return (
+    <div className="text-center text-muted-foreground my-8">No blogs found</div>
   );
 }

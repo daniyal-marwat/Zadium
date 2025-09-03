@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { topPicks } from "@/algorithms/blog/topPicks";
+import { topPicks } from "@/helpers/blogs/topPicks";
 import Item from "../shared/sideCard/SideCardItem";
 
 export default function TopPicks({ className }: { className?: string }) {

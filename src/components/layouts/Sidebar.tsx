@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import ThemeToggle from "../ThemeToggle";
 
 export default function AppSidebar() {
-  const { isOpen } = useSidebarContext();
+  const { isOpen, toggle } = useSidebarContext();
   const isMobile = useIsMobile();
   const navigate = useNavigate();
   const { matches } = useRouterState({
@@ -35,11 +35,14 @@ export default function AppSidebar() {
         <div className="py-8 flex flex-col gap-4 select-none">
           <div
             className="flex gap-4 px-4 py-2 cursor-pointer relative ml-1"
-            onClick={() =>
+            onClick={() => {
               navigate({
                 to: "/",
-              })
-            }
+              });
+              setTimeout(() => {
+                toggle();
+              }, 500);
+            }}
           >
             {matches[1].routeId === "/" && (
               <motion.div
@@ -55,11 +58,14 @@ export default function AppSidebar() {
           </div>
           <div
             className="flex gap-4 ml-1 px-4 py-2 cursor-pointer  border-white relative"
-            onClick={() =>
+            onClick={() => {
               navigate({
                 to: "/profile",
-              })
-            }
+              });
+              setTimeout(() => {
+                toggle();
+              }, 500);
+            }}
           >
             {matches[1].routeId === "/profile" && (
               <motion.div

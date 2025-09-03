@@ -1,12 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "../ui/button";
 import { Edit } from "lucide-react";
-import AddBlogModal from "../AddBlogModal";
-import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 
 export default function QuickActions() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+  const navigate = useNavigate();
   return (
     <div>
       <Card>
@@ -17,14 +15,13 @@ export default function QuickActions() {
           <Button
             variant="outline"
             className="w-full justify-start"
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => navigate({ to: "/create" })}
           >
             <Edit className="w-4 h-4 mr-2" />
             Write New Post
           </Button>
         </CardContent>
       </Card>
-      <AddBlogModal open={isModalOpen} setOpen={setIsModalOpen} />
     </div>
   );
 }

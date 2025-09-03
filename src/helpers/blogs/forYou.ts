@@ -1,4 +1,4 @@
-import { getAllBlogs } from "@/helpers/blogs";
+import { getAllBlogs } from "@/helpers/blogs/blogs";
 import { useBlogStore } from "@/stores/blogStore";
 import { useUserStore } from "@/stores/userStore";
 import type { Blog } from "@/types/blog";

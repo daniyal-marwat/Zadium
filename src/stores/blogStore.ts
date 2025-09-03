@@ -3,7 +3,8 @@ import { create } from "zustand";
 import { devtools, persist, combine } from "zustand/middleware";
 import { v4 as uuidv4 } from "uuid";
 import { blogs } from "@/data/blogs";
-import { getBlogKeywords } from "@/algorithms/blog/blogKeywords";
+import { getBlogKeywords } from "@/helpers/blogs/blogKeywords";
+import { useUserStore } from "./userStore";
 
 // Convert initial blogs array to object with blog ID as key
 const initialBlogsObject = blogs.reduce(
@@ -23,18 +24,14 @@ export const useBlogStore = create(
           blogsOrder: Object.keys(initialBlogsObject), // ✅ initial state as array
         },
         (set, get) => ({
-          addBlog({
-            title,
-            author,
-            content,
-          }: Pick<Blog, "title" | "author" | "content">) {
+          addBlog({ title, content }: Pick<Blog, "title" | "content">) {
             const newBlog: Blog = {
               id: uuidv4(),
               likes: 0,
               shares: 0,
               createdAt: new Date().toDateString(),
               title,
-              author,
+              author: useUserStore.getState().user.name,
               tags: getBlogKeywords(title, content),
               content,
               comments: 0,

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useBlogCommentStore } from "@/stores/blogCommentStore";
-import { buildTree } from "@/helpers/comment";
+import { buildTree } from "@/helpers/comments/comment";
 import { Comment } from "./Comment";
 import CommentTextBox from "./CommentTextBox";
 import { useBlogStore } from "@/stores/blogStore";

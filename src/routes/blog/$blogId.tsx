@@ -6,6 +6,9 @@ import { useUserStore } from "@/stores/userStore";
 import { createFileRoute } from "@tanstack/react-router";
 import dayjs from "dayjs";
 import { useEffect } from "react";
+import Markdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
+import rehypeRaw from "rehype-raw";
 
 let interval: ReturnType<typeof setInterval> | null = null;
 let seconds = 0;
@@ -80,8 +83,10 @@ function RouteComponent() {
           <BlogShare shares={blog.shares} shared={isShared} blogId={blog.id} />
         </div>
       </div>
-      <div className="text-2xl leading-7 sm:text-3xl sm:font-light sm:leading-9 max-w-6xl">
-        {blog.content}
+      <div className="text-2xl min-h-[200px] sm:font-light max-w-6xl">
+        <Markdown remarkPlugins={[remarkBreaks]} rehypePlugins={[rehypeRaw]}>
+          {blog.content}
+        </Markdown>
       </div>
 
       <div className="mt-18 max-w-4xl w-full">

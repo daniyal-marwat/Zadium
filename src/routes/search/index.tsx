@@ -1,7 +1,7 @@
 import Blog from "@/components/Blog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { search as Nsearch } from "@/helpers/blogs";
+import { search as Nsearch } from "@/helpers/blogs/blogs";
 import { cn } from "@/lib/utils";
 import { useSearchHistoryStore } from "@/stores/searchHistoryStore";
 import type { SearchHistory } from "@/types/searchHistory";
@@ -92,7 +92,13 @@ function HistoryRow({ history }: { history: SearchHistory }) {
       onClick={() => navigate({ to: "/search", search: { q: history.query } })}
     >
       <p>{history.query}</p>
-      <Button variant={"ghost"} onClick={() => removeHistory(history.id)}>
+      <Button
+        variant={"ghost"}
+        onClick={(e) => {
+          e.stopPropagation();
+          removeHistory(history.id);
+        }}
+      >
         <X />
       </Button>
     </Card>
