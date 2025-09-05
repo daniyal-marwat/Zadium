@@ -31,5 +31,5 @@ export default function useProfileForm() {
     navigate({ to: "/" });
   };
 
-  return { register, onSubmit: handleSubmit(onSubmit) };
+  return { register, handleSubmit: handleSubmit(onSubmit) };
 }
