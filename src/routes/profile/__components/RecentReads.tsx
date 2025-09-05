@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Blog as BlogType } from "@/types/blog";
 import { BookOpen } from "lucide-react";
-import Blog from "../Blog";
+import Blog from "@/components/Blog";
 
 export default function RecentReads({ blogs }: { blogs: BlogType[] }) {
   return (

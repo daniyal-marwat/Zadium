@@ -3,7 +3,7 @@ import { useBlogStore } from "@/stores/blogStore";
 import { useUserStore } from "@/stores/userStore";
 import type { Blog as BlogType } from "@/types/blog";
 import { useState } from "react";
-import Blog from "../Blog";
+import Blog from "@/components/Blog";
 
 export default function ProfileBlogs() {
   const [activeBlogs, setActiveBlogs] = useState<"user" | "shared">("user");

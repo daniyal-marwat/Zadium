@@ -7,14 +7,8 @@ import { motion } from "motion/react";
 import ThemeToggle from "../ThemeToggle";
 
 export default function AppSidebar() {
-  const { isOpen, toggle } = useSidebarContext();
+  const { isOpen } = useSidebarContext();
   const isMobile = useIsMobile();
-  const navigate = useNavigate();
-  const { matches } = useRouterState({
-    select(state) {
-      return state;
-    },
-  });
 
   return (
     <motion.aside
@@ -33,57 +27,55 @@ export default function AppSidebar() {
     >
       <div className="flex flex-col justify-between h-full">
         <div className="py-8 flex flex-col gap-4 select-none">
-          <div
-            className="flex gap-4 px-4 py-2 cursor-pointer relative ml-1"
-            onClick={() => {
-              navigate({
-                to: "/",
-              });
-              setTimeout(() => {
-                toggle();
-              }, 500);
-            }}
-          >
-            {matches[1].routeId === "/" && (
-              <motion.div
-                layoutId="sidebar-indicator"
-                className="absolute bg-black dark:bg-white h-full w-[1px] left-0 top-0"
-              />
-            )}
-
-            <div>
-              <Home />
-            </div>
-            <div>Home</div>
-          </div>
-          <div
-            className="flex gap-4 ml-1 px-4 py-2 cursor-pointer  border-white relative"
-            onClick={() => {
-              navigate({
-                to: "/profile",
-              });
-              setTimeout(() => {
-                toggle();
-              }, 500);
-            }}
-          >
-            {matches[1].routeId === "/profile" && (
-              <motion.div
-                layoutId="sidebar-indicator"
-                className="absolute bg-black dark:bg-white h-full w-[1px] left-0 top-0"
-              />
-            )}
-
-            <div>
-              <User />
-            </div>
-            <div>Profile</div>
-          </div>
+          <SideBarItem Icon={<Home />} label="Home" to="/" />
+          <SideBarItem Icon={<User />} label="Profile" to="/profile" />
         </div>
         <div className="flex my-4 mx-2">
           <ThemeToggle />
         </div>
       </div>
     </motion.aside>
+  );
+}
+
+function SideBarItem({
+  Icon,
+  label,
+  to,
+}: {
+  Icon: React.ReactNode;
+  label: string;
+  to: string;
+}) {
+  const { toggle } = useSidebarContext();
+  const navigate = useNavigate();
+  const { matches } = useRouterState({
+    select(state) {
+      return state;
+    },
+  });
+
+  return (
+    <div
+      className="flex gap-4 ml-1 px-4 py-2 cursor-pointer  border-white relative"
+      onClick={() => {
+        navigate({
+          to,
+        });
+        setTimeout(() => {
+          toggle();
+        }, 500);
+      }}
+    >
+      {(matches[1].routeId === to || matches[1].routeId === `${to}/`) && (
+        <motion.div
+          layoutId="sidebar-indicator"
+          className="absolute bg-black dark:bg-white h-full w-[1px] left-0 top-0"
+        />
+      )}
+
+      <div>{Icon}</div>
+      <div>{label}</div>
+    </div>
   );
 }
