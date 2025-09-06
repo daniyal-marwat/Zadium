@@ -15,9 +15,7 @@ import BlogLike from "./like/BlogLike";
 import BlogShare from "./share/BlogShare";
 import { useUserStore } from "@/stores/userStore";
 import { cn } from "@/lib/utils";
-import Markdown from "react-markdown";
-import remarkBreaks from "remark-breaks";
-import rehypeRaw from "rehype-raw";
+import MarkdownComponent from "./Markdown";
 
 interface BlogProps {
   blog: BlogType;
@@ -31,7 +29,7 @@ const Blog = memo(function Blog({ blog, className, size = "lg" }: BlogProps) {
   const isShared = useUserStore((state) => state.user.sharedBlogs.has(blog.id));
 
   return (
-    <Card className={cn("", className)}>
+    <Card className={cn("max-h-120 overflow-hidden", className)}>
       <Link
         to={`/blog/$blogId`}
         params={{
@@ -62,7 +60,7 @@ const Blog = memo(function Blog({ blog, className, size = "lg" }: BlogProps) {
           "text-base": size === "sm",
         })}
       >
-        <Markdown remarkPlugins={[remarkBreaks]} rehypePlugins={[rehypeRaw]}>
+        <MarkdownComponent>
           {blog.content.length > 500
             ? isMobile
               ? blog.content.slice(0, size === "sm" ? 100 : 150)
@@ -71,7 +69,7 @@ const Blog = memo(function Blog({ blog, className, size = "lg" }: BlogProps) {
                   size === "sm" ? 100 : size === "md" ? 300 : 500
                 ) + "..."
             : blog.content}
-        </Markdown>
+        </MarkdownComponent>
       </CardContent>
       <CardFooter>
         <div className="flex gap-4 sm:gap-8">
