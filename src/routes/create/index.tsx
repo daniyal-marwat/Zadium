@@ -1,7 +1,7 @@
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import TextEditBar from "./__components/TextEditorBar";
@@ -22,9 +22,15 @@ export const Route = createFileRoute("/create/")({
 function RouteComponent() {
   const { text, setText, showMarkDown, selectStartRef, selectEndRef } =
     useTextEditor();
+
   const [showTextEditBar, setShowTextEditBar] = useState(false);
   const [textEditorCoords, setTextEditorCoords] = useState({ x: 0, y: 0 });
-  const { register, handleSubmit } = useProfileForm();
+  const { register, handleSubmit, setValue } = useProfileForm();
+
+  // when we set image or make our text bold we chaneg textState so to make the form aware of the changes we use useeffect
+  useEffect(() => {
+    setValue("content", text);
+  }, [setValue, text]);
 
   return (
     <form

@@ -18,7 +18,7 @@ export default function useProfileForm() {
 
   const addBlog = useBlogStore().addBlog;
   const addBlogToUserBlogs = useUserStore().addBlogToUserBlogs;
-  const { register, handleSubmit } = useForm<BlogFormType>({
+  const { register, handleSubmit, setValue } = useForm<BlogFormType>({
     resolver: zodResolver(schema),
   });
 
@@ -31,5 +31,5 @@ export default function useProfileForm() {
     navigate({ to: "/" });
   };
 
-  return { register, handleSubmit: handleSubmit(onSubmit) };
+  return { register, handleSubmit: handleSubmit(onSubmit), setValue };
 }

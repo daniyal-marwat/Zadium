@@ -60,7 +60,7 @@ const Blog = memo(function Blog({ blog, className, size = "lg" }: BlogProps) {
           "text-base": size === "sm",
         })}
       >
-        <MarkdownComponent>
+        <MarkdownComponent type="homepage">
           {blog.content.length > 500
             ? isMobile
               ? blog.content.slice(0, size === "sm" ? 100 : 150)
