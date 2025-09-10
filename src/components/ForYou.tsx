@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import Item from "../shared/sideCard/SideCardItem";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import Item from "./SideCardItem";
 import forYou from "@/helpers/blogs/forYou";
 
 export default function ForYou({ className }: { className?: string }) {

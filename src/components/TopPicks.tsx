@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { topPicks } from "@/helpers/blogs/topPicks";
-import Item from "../shared/sideCard/SideCardItem";
+import Item from "@/components/SideCardItem";
 
 export default function TopPicks({ className }: { className?: string }) {
   const topBlogs = topPicks({ limit: 3 });

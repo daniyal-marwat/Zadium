@@ -4,12 +4,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import TextEditBar from "./__components/TextEditorBar";
-import useProfileForm from "./__hooks/useProfileForm";
+import TextEditBar from "@/components/create/TextEditorBar";
+import useProfileForm from "@/hooks/useProfileForm";
 import MarkdownComponent from "@/components/Markdown";
-import Preview from "./__components/Preview";
-import AddImage from "./__components/AddImage";
-import { TextEditorProvider, useTextEditor } from "./__context";
+import Preview from "@/components/create/Preview";
+import AddImage from "@/components/create/AddImage";
+import { TextEditorProvider } from "@/context/TextEditorProvider";
+import { useTextEditor } from "@/context/useTextEditor";
 
 export const Route = createFileRoute("/create")({
   component: () => (

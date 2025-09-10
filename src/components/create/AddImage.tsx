@@ -10,7 +10,7 @@ import unsplash from "@/lib/unsplash";
 import { useQuery } from "@tanstack/react-query";
 import { Loader, Plus, X } from "lucide-react";
 import { useState } from "react";
-import { useTextEditor } from "../__context";
+import { useTextEditor } from "@/context/useTextEditor";
 
 export default function AddImage() {
   const { text, setText, selectStartRef, selectEndRef } = useTextEditor();

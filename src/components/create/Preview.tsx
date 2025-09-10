@@ -5,7 +5,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Eye, EyeOff } from "lucide-react";
-import { useTextEditor } from "../__context";
+import { useTextEditor } from "@/context/useTextEditor";
 
 export default function Preview() {
   const { showMarkDown, setShowMarkDown } = useTextEditor();
@@ -16,7 +16,7 @@ export default function Preview() {
       <TooltipTrigger
         asChild
         onClick={() => {
-          setShowMarkDown((prev) => !prev);
+          setShowMarkDown((prev: boolean) => !prev);
         }}
       >
         <Button type="button" variant={"ghost"}>

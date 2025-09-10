@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useUserStore } from "@/stores/userStore";
 import { useBlogStore } from "@/stores/blogStore";
 import type { Blog as BlogType } from "@/types/blog";
-import ProfileInfo from "./__components/ProfileInfo";
-import Stats from "./__components/Stats";
-import RecentReads from "./__components/RecentReads";
-import Interests from "./__components/Interests";
-import QuickActions from "./__components/QuickActions";
-import ProfileBlogs from "./__components/Blogs";
+import ProfileInfo from "@/components/profile/ProfileInfo";
+import Stats from "@/components/profile/Stats";
+import RecentReads from "@/components/profile/RecentReads";
+import Interests from "@/components/profile/Interests";
+import QuickActions from "@/components/profile/QuickActions";
+import ProfileBlogs from "@/components/profile/Blogs";
 
 export const Route = createFileRoute("/profile")({
   component: RouteComponent,

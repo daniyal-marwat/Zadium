@@ -1,6 +1,6 @@
 import BlogList from "@/components/BlogList";
-import ForYou from "@/components/sideCard/ForYou";
-import TopPicks from "@/components/sideCard/TopPicks";
+import ForYou from "@/components/ForYou";
+import TopPicks from "@/components/TopPicks";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
