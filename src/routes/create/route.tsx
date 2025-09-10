@@ -11,7 +11,7 @@ import Preview from "./__components/Preview";
 import AddImage from "./__components/AddImage";
 import { TextEditorProvider, useTextEditor } from "./__context";
 
-export const Route = createFileRoute("/create/")({
+export const Route = createFileRoute("/create")({
   component: () => (
     <TextEditorProvider>
       <RouteComponent />

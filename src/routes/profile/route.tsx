@@ -9,7 +9,7 @@ import Interests from "./__components/Interests";
 import QuickActions from "./__components/QuickActions";
 import ProfileBlogs from "./__components/Blogs";
 
-export const Route = createFileRoute("/profile/")({
+export const Route = createFileRoute("/profile")({
   component: RouteComponent,
 });
 

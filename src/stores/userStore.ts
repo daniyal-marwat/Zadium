@@ -42,7 +42,10 @@ export const useUserStore = create<UserState>()(
         set((state) => {
           const isAlreadyShared = state.user.sharedBlogs.has(blogId);
           if (!isAlreadyShared) {
-            state.user.sharedBlogs.add(blogId);
+            state.user.sharedBlogs = new Set([
+              blogId,
+              ...state.user.sharedBlogs,
+            ]);
           }
           return { user: { ...state.user } };
         });
@@ -74,7 +77,8 @@ export const useUserStore = create<UserState>()(
       },
       addBlogToUserBlogs(blogId) {
         set((state) => {
-          state.user.userBlogs.add(blogId);
+          // state.user.userBlogs.add(blogId);
+          state.user.userBlogs = new Set([blogId, ...state.user.userBlogs]);
           return { user: { ...state.user } };
         });
       },

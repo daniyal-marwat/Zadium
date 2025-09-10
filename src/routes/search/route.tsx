@@ -15,7 +15,7 @@ const searchSchema = z.object({
   filter: z.enum(["title", "author"]).optional(),
 });
 
-export const Route = createFileRoute("/search/")({
+export const Route = createFileRoute("/search")({
   component: RouteComponent,
   validateSearch: searchSchema,
 });

@@ -9,31 +9,31 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SearchRouteRouteImport } from './routes/search/route'
+import { Route as ProfileRouteRouteImport } from './routes/profile/route'
+import { Route as CreateRouteRouteImport } from './routes/create/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SearchIndexRouteImport } from './routes/search/index'
-import { Route as ProfileIndexRouteImport } from './routes/profile/index'
-import { Route as CreateIndexRouteImport } from './routes/create/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogBlogIdRouteImport } from './routes/blog/$blogId'
 
+const SearchRouteRoute = SearchRouteRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRouteRoute = ProfileRouteRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRouteRoute = CreateRouteRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SearchIndexRoute = SearchIndexRouteImport.update({
-  id: '/search/',
-  path: '/search/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileIndexRoute = ProfileIndexRouteImport.update({
-  id: '/profile/',
-  path: '/profile/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CreateIndexRoute = CreateIndexRouteImport.update({
-  id: '/create/',
-  path: '/create/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -49,87 +49,87 @@ const BlogBlogIdRoute = BlogBlogIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/create': typeof CreateRouteRoute
+  '/profile': typeof ProfileRouteRoute
+  '/search': typeof SearchRouteRoute
   '/blog/$blogId': typeof BlogBlogIdRoute
   '/blog': typeof BlogIndexRoute
-  '/create': typeof CreateIndexRoute
-  '/profile': typeof ProfileIndexRoute
-  '/search': typeof SearchIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/create': typeof CreateRouteRoute
+  '/profile': typeof ProfileRouteRoute
+  '/search': typeof SearchRouteRoute
   '/blog/$blogId': typeof BlogBlogIdRoute
   '/blog': typeof BlogIndexRoute
-  '/create': typeof CreateIndexRoute
-  '/profile': typeof ProfileIndexRoute
-  '/search': typeof SearchIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/create': typeof CreateRouteRoute
+  '/profile': typeof ProfileRouteRoute
+  '/search': typeof SearchRouteRoute
   '/blog/$blogId': typeof BlogBlogIdRoute
   '/blog/': typeof BlogIndexRoute
-  '/create/': typeof CreateIndexRoute
-  '/profile/': typeof ProfileIndexRoute
-  '/search/': typeof SearchIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/blog/$blogId'
-    | '/blog'
     | '/create'
     | '/profile'
     | '/search'
+    | '/blog/$blogId'
+    | '/blog'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blog/$blogId' | '/blog' | '/create' | '/profile' | '/search'
+  to: '/' | '/create' | '/profile' | '/search' | '/blog/$blogId' | '/blog'
   id:
     | '__root__'
     | '/'
+    | '/create'
+    | '/profile'
+    | '/search'
     | '/blog/$blogId'
     | '/blog/'
-    | '/create/'
-    | '/profile/'
-    | '/search/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CreateRouteRoute: typeof CreateRouteRoute
+  ProfileRouteRoute: typeof ProfileRouteRoute
+  SearchRouteRoute: typeof SearchRouteRoute
   BlogBlogIdRoute: typeof BlogBlogIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
-  CreateIndexRoute: typeof CreateIndexRoute
-  ProfileIndexRoute: typeof ProfileIndexRoute
-  SearchIndexRoute: typeof SearchIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search/': {
-      id: '/search/'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile/': {
-      id: '/profile/'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/create/': {
-      id: '/create/'
-      path: '/create'
-      fullPath: '/create'
-      preLoaderRoute: typeof CreateIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -151,11 +151,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CreateRouteRoute: CreateRouteRoute,
+  ProfileRouteRoute: ProfileRouteRoute,
+  SearchRouteRoute: SearchRouteRoute,
   BlogBlogIdRoute: BlogBlogIdRoute,
   BlogIndexRoute: BlogIndexRoute,
-  CreateIndexRoute: CreateIndexRoute,
-  ProfileIndexRoute: ProfileIndexRoute,
-  SearchIndexRoute: SearchIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
