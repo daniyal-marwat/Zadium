@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 import { Button } from "./ui/button";
 import {
   Dialog,
